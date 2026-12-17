@@ -1,3 +1,3 @@
-# Suhas AI Tech releases
+# Suhas releases
 
-Public download channel. Latest APK: Suhas-AI-Tech.apk. No source code here.
+Public download channel: Suhas-AI-Tech.apk and Suhas-E-com.apk (separate apps). No source code here.
