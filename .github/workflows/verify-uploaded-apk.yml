@@ -5,6 +5,7 @@ on:
   push:
     paths:
       - "apk-verification-upload/Suhas-AI-Tech.apk"
+      - ".github/workflows/verify-uploaded-apk.yml"
 
 permissions:
   contents: read
