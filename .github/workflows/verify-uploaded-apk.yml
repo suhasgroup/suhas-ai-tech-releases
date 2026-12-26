@@ -1,0 +1,36 @@
+name: Verify uploaded SUHAS AI TECH APK
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "apk-verification-upload/Suhas-AI-Tech.apk"
+
+permissions:
+  contents: read
+
+jobs:
+  verify-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout uploaded APK
+        uses: actions/checkout@v4
+
+      - name: Inspect package and signing certificate
+        shell: bash
+        run: |
+          set -euo pipefail
+          APK="apk-verification-upload/Suhas-AI-Tech.apk"
+          test -s "$APK"
+          AAPT="$(find "$ANDROID_HOME/build-tools" -type f -name aapt | sort -V | tail -n 1)"
+          APKSIGNER="$(find "$ANDROID_HOME/build-tools" -type f -name apksigner | sort -V | tail -n 1)"
+          test -x "$AAPT"
+          test -x "$APKSIGNER"
+          echo "APK SHA-256:"
+          sha256sum "$APK"
+          echo
+          echo "Android package metadata:"
+          "$AAPT" dump badging "$APK" | head -n 8
+          echo
+          echo "APK signature verification:"
+          "$APKSIGNER" verify --verbose --print-certs "$APK"
